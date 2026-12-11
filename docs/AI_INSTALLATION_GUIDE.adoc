@@ -20,9 +20,7 @@ pipeline, classifier, or inference API is currently wired into Common Signal.
 ----
 cargo build --workspace
 cargo test --workspace
-zig test adapters/hexadeca-zig/src/adapter.zig \
-  target/debug/libcommon_signal_core.a \
-  -lc -ldl -lpthread -lm -lunwind
+zig test adapters/hexadeca-zig/src/adapter.zig
 ----
 
 The commands build and test local synthetic fixtures. They do not require API
