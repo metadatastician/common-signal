@@ -59,7 +59,6 @@ The first implementation slice contains:
 * separate journalism, PR, communications, and cross-media duty/risk profiles;
 * a public governance-authority page and JSON endpoint derived directly from the
   canonical machine status;
-* a stable C ABI consumed by Zig;
 * a project-local sixteen-slot Zig adapter boundary in
   `adapters/hexadeca-zig`, with an operational loopback-only REST transport and
   GraphQL/gRPC projections implemented at the contract level;
@@ -72,17 +71,22 @@ gRPC transport, or production deployment has yet been implemented.
 
 == Quick start
 
+Prerequisites: Rust (the workspace declares 1.85 as its minimum, edition
+2024; `mise.toml` pins 1.97.1), Zig (`mise.toml` pins 0.16.0), and `just`. `just build-adapter`, `just run`, and `just test` also
+run `idris2 --typecheck abi.ipkg` first, so they need Idris2. `just test`
+additionally needs `jq` and `jsonschema`.
+
 [source,bash]
 ----
 cargo build --workspace
 cargo test --workspace
-zig test adapters/hexadeca-zig/src/adapter.zig target/debug/libcommon_signal_core.a -lc -ldl -lpthread -lm -lunwind
+zig test adapters/hexadeca-zig/src/adapter.zig
 just build-adapter
 just run
 ----
 
-The Rust build emits the static library consumed by the Zig test. The Zig
-suite checks both pure projection behavior and calls across the real FFI boundary.
+The Zig suite checks the adapter's protocol projections. It does not link the
+Rust library: the current Zig sources do not call into Rust.
 `just run` starts the Zig transport on `127.0.0.1:8080`; the experimental server
 refuses routable interfaces by construction.
 
@@ -110,8 +114,8 @@ consent + provenance + worker-governance boundary
           |
           v
 Rust canonical domain and query algebra
-          |
-          v  stable C ABI
+          :
+          :  (no FFI link yet; the Zig adapter does not call Rust)
 Zig sixteen-slot adapter registry and wire I/O
           |
           +-- REST       loopback transport implemented
@@ -120,8 +124,8 @@ Zig sixteen-slot adapter registry and wire I/O
           `-- 13 slots   explicit UnsupportedProtocol
 ----
 
-The Rust core owns meaning and invariants. Zig owns low-overhead protocol and
-FFI boundaries. If Elixir is added later for ingestion or durable orchestration,
+The Rust core owns meaning and invariants. Zig owns protocol projections and
+wire I/O. If Elixir is added later for ingestion or durable orchestration,
 native integration should use supervised SNIFs rather than ordinary NIFs so a
 native failure does not crash the BEAM.
 
