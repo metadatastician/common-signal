@@ -37,6 +37,7 @@ jobs:
         run: |
           bash tests/workflows/strip_instruction_blocks_test.sh
           bash tests/workflows/prune_dependabot_ecosystems_test.sh
+          bash tests/workflows/check_root_shape_test.sh
       - name: EditorConfig check
         uses: editorconfig-checker/action-editorconfig-checker@v3.0.0
         continue-on-error: true
