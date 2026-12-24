@@ -1,0 +1,64 @@
+;; SPDX-License-Identifier: MPL-2.0
+;
+; The repo deed of common-signal (one deed per repo, D312). It starts with the
+; facts the root-shape and profile checks read: the canon pin and the
+; (rsr-profile …) clause. The descriptiles under .machine_readable/ are legacy
+; A2ML awaiting migration through kyX (D313); this deed does not translate them.
+;
+; THE ID IS MINTED ONCE, NOT INVENTED. The header :repo-uuid is this repo's
+; chora id: the ADR-008 profile C UUIDv8 of its birth path in the domain
+; chora-registry (standards A1 V8, V9; CHORA-SPEC 9.1 L1a, a late registration
+; of a repo that was never registered):
+;     bash scripts/uuid-v8.sh chora-registry github.com/metadatastician/common-signal
+; It is carried opaquely and never re-derived: a transfer or rename does not
+; change it. Do not edit it. Registering it in chora-registry is the owner's
+; act. :beholding-chora is the metadatastician estate id (CHORA-SPEC 9).
+(repo-deed
+  :schema-version "1.0.0"
+  :canonical-name "common-signal"
+  :beholding-chora #uuid"1642c392-8eac-8e3f-b762-2898b9344228"
+  :repo-uuid #uuid"ff368fd9-384c-848c-965f-592a26510285"
+  ; The canon pin: the release of metadatastician/standards canon.lock this
+  ; repo implements. :gates-sha256 must equal the sha256 of the vendored
+  ; .machine_readable/template-capability-gates.toml; scripts/check-root-shape.sh
+  ; refuses (exit 2) a table that does not match it.
+  (canon
+    :version "2.2.0"
+    :criteria-sha256 "6a5aa8857bd0d0d58ef48827938ca17c251b6b854dacf59d306388d61694d82a"
+    :gates-sha256 "96caff54084c3b2de640f39946a2544970f2e45c437659df071d44752129daf8"
+    :order "spine-adopts-then-canon-releases")
+  (identity
+    :primary-forge github
+    :owner "metadatastician")
+  (forges
+    :github "metadatastician/common-signal")
+  ; Declared capabilities: each is carried by the tree, and standards
+  ; scripts/check-rsr-profile.sh passes with exactly this set (no MISSING, no
+  ; VESTIGIAL). The derived root allowlist admits what they gate or permit.
+  (rsr-profile
+    :version "1.0.0"
+    :spec "rsr-criteria-v2"
+    :declares-against "2.2.0"
+    :capabilities (
+      ; Cargo.toml + Cargo.lock at the root; cargo workspace members in crates/
+      "rust"
+      ; Zig adapter/gateway packages in adapters/
+      "zig"
+      ; schemas/, policies/, sources/
+      "data-contracts"
+      ; src/interface/ffi/
+      "ffi"
+      ; abi.ipkg + src/interface/Abi/ + src/interface/generated/
+      "abi"
+      ; verification/proofs/
+      "formal-proofs"
+      ; container/Containerfile
+      "container"
+      ; guix.scm
+      "reproducible-build"
+      ; benches/
+      "benchmarks"
+      ; .github/workflows/release.yml
+      "published-package"
+      ; docs/AUDIT.adoc, docs/AFFIRMATION.adoc, docs/GOVERNANCE.adoc, docs/MAINTAINERS.adoc
+      "governance-tier")))
