@@ -14,6 +14,7 @@
 # ─── Authority files (template-mandated) ─────────────────────────────────────
 README.adoc
 0-AI-MANIFEST.a2ml         # thin pointer to .machine_readable/0.1-AI-MANIFEST.a2ml
+common-signal_chora.deed   # the repo deed (D312): canon pin and (rsr-profile …) capabilities; deed dispatch needs <stem>_chora.deed at the root
 LICENSE
 LICENSES/                  # REUSE licence texts (MPL-2.0.txt + CC-BY-SA-4.0.txt) for the dual-licence model (code MPL-2.0 / docs CC-BY-SA-4.0)
 CHANGELOG.adoc             # project history; AsciiDoc is the estate-standard documentation format
