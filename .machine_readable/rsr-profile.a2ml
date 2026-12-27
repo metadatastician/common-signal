@@ -8,6 +8,8 @@
 version = "1.0.0"
 spec = "rsr-criteria-v2"
 declares-against = "2.0.0-draft"
-# UNASSIGNED: declare capabilities (or a preset) — see standards
+# Declared 2026-12-15 (owner ruling: permit-only [permits], standards#1822):
+# rust = crates/ workspace; zig = adapters/hexadeca-zig; data-contracts =
+# schemas/, policies/, sources/. See standards
 # .machine_readable/template-capability-gates.toml
-capabilities = []
+capabilities = ["rust", "zig", "data-contracts"]

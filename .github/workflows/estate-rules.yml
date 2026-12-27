@@ -29,6 +29,8 @@ jobs:
         uses: actions/checkout@v7.0.1
       - name: Root shape allowlist
         run: bash scripts/check-root-shape.sh .
+      - name: Root shape gate, derived from declared capabilities (both ways)
+        run: bash tests/workflows/check_root_shape_permits_test.sh
       - name: AsciiDoc by default (no .md under docs/)
         run: bash scripts/check-no-md-in-docs.sh .
       - name: No V-language references
